@@ -1,7 +1,9 @@
+"use client"
 import { Card, CardContent, CardHeader, CardTitle } from "./ui/card"
 import Image from "next/image";
 import { steamImg } from "@/dataservices/images";
 import { Button } from "@base-ui/react";
+import { editGame } from "@/dataservices/dataservices";
 
 
 interface GameCardProps {
@@ -17,7 +19,10 @@ interface GameCardProps {
 
 
 
-const GameCard = ({name, inLibrary, onWishlist, achievements, isCompleted, rating}: GameCardProps) => {
+const GameCard = async ({name, inLibrary, onWishlist, achievements, isCompleted, rating}: GameCardProps) => {
+
+     const updateGame = await editGame();
+
     return (
         <main>
             <div>
