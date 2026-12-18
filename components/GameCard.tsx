@@ -21,7 +21,7 @@ interface GameCardProps {
 
 const GameCard = async ({name, inLibrary, onWishlist, achievements, isCompleted, rating}: GameCardProps) => {
 
-     const updateGame = await editGame();
+     
 
     return (
         <main>
